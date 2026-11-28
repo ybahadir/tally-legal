@@ -10,25 +10,27 @@
 <div class="wrap">
   <nav><a href="index.html">Home</a><a href="terms.html">Terms of Use</a><a href="support.html">Support</a></nav>
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective August 16, 2026</p>
+  <p class="meta">Effective November 28, 2026</p>
 
   <p>Tally ("Tally", "we", "us") is a personal budgeting and expense-tracking app for iPhone and iPad. This policy explains what data Tally processes, why, and where it goes. We wrote it to match exactly what the app does — nothing more.</p>
 
-  <div class="card">Short version: your transactions, budgets, and categories stay on your device (and, if you turn on iCloud Sync, in your own iCloud account). We never see your financial data, sell it, or share it with advertisers. Tally has no ads and no third-party trackers.</div>
+  <div class="card">Short version: your transactions, budgets, and categories stay on your device (and, if you turn on iCloud Sync, in your own iCloud account). We don't sell your data, share it with advertisers, or store it on our servers. Tally has no ads and no third-party trackers. The only time parts of your financial data leave your device for a service other than Apple is when you choose to ask Tally AI a question, after you agree to it (section 8).</div>
 
   <h2>1. Data stored only on your device</h2>
   <p>When iCloud Sync is off, the following is stored locally using Apple's on-device database (SwiftData) and is never transmitted to Tally's servers:</p>
   <ul>
     <li>Transactions, amounts, notes, and categories you enter</li>
-    <li>Budgets and recurring transaction rules</li>
+    <li>Budgets, payment methods, and recurring transaction rules</li>
     <li>App settings (currency, theme, language, notification preferences)</li>
+    <li>Your Tally AI chat history (kept on this device only, never synced or included in backups)</li>
   </ul>
 
   <h2>2. iCloud Sync (Tally Pro)</h2>
   <p>If you enable iCloud Sync, Tally's SwiftData store — including your transactions, budgets, categories, and associated app settings — syncs across your devices using Apple's CloudKit, inside your own private iCloud account. This data is encrypted in transit and at rest by Apple and is not accessible to Tally. See <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a> for how iCloud handles your data.</p>
 
-  <h2>3. Widgets</h2>
-  <p>If you use Tally home screen or Lock Screen widgets, a copy of the information needed to display them is stored in a local App Group container shared only by Tally and its widget extension. This never leaves your devices.</p>
+  <h2>3. Widgets and the share extension</h2>
+  <p>If you use Tally home screen or Lock Screen widgets, a copy of the information needed to display them is stored in a local App Group container shared only by Tally and its extensions. This never leaves your devices.</p>
+  <p>If you share text to Tally (for example a bank message), it is read on your device to prefill a record. If you share a web link, the share extension loads that page directly from the website, as a browser would, to read the product name and price. Nothing you share is sent to us.</p>
 
   <h2>4. Voice entry (dictation)</h2>
   <p>If you use the microphone to add a transaction by voice, audio is processed by Apple's Speech framework, which — depending on your device, iOS version, and language — may perform recognition on-device or send audio to Apple's servers for transcription. Tally never stores or receives the audio itself; we only receive the transcribed text you see on screen. See <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a> for details on Speech framework processing.</p>
@@ -40,40 +42,64 @@
   <p>If you use multi-currency features, Tally requests current exchange rates from two public rate providers (open.er-api.com and api.frankfurter.dev), sending only a currency code (e.g. "USD") — no personal or account data is included in these requests.</p>
 
   <h2>7. Subscriptions and purchases</h2>
-  <p>Tally Pro purchases are handled entirely by Apple's In-App Purchase / StoreKit system. Tally never receives your payment details (card numbers, billing address). We only receive confirmation of which product you purchased and its renewal status, which is used to unlock Pro features.</p>
+  <p>Tally Pro is bought through Apple's In-App Purchase. Tally never receives your payment details (card numbers, billing address) or your Apple Account.</p>
+  <p>To confirm, restore, and renew Tally Pro, the app uses <a href="https://www.revenuecat.com/privacy">RevenueCat</a> (RevenueCat, Inc.). RevenueCat receives the App Store transaction information for your purchases and a random app user ID that it creates for your installation; this ID is not your name, email, or Apple Account. If available, the app also passes Apple's AdServices attribution token, which Apple uses to say whether an Apple Ads campaign led to the download. It contains no personal identifier and is not used to track you across apps.</p>
 
-  <h2>8. Voluntary feedback</h2>
-  <p>If you choose to use the in-app <strong>Send Feedback</strong> form, we send the note you write, the app version/build, and the language setting to a private Firebase Cloud Firestore database operated by Google. We use this only to understand and address product issues. We do not attach your transactions, budgets, purchase status, account, device identifier, or contact details, and we do not attempt to identify you from the feedback. Feedback submissions are write-only in the app, so no user can read another person's feedback.</p>
+  <h2>8. Tally AI (Tally Pro, optional)</h2>
+  <p>Tally AI answers questions about your spending, budgets, and plan. It is off until you agree to it at your first question, and you can withdraw that consent at any time.</p>
+  <p><strong>What is sent when you ask a question:</strong> the text of your question and the earlier questions and answers in the same chat; summary figures Tally calculates on your device (totals, percentages, days, dates); category and budget names; and the titles of at most 8 records related to the question, with long numbers (such as card or phone numbers) removed.</p>
+  <p><strong>What is never sent:</strong> the notes you write on records, payment method names, card digits, your whole ledger, and your device information.</p>
+  <p><strong>How it travels:</strong> the app sends the request over an encrypted connection (HTTPS) to Tally's server function, which runs on Google Cloud (Firebase Cloud Functions, europe-west1 region). With it go the random RevenueCat app user ID (section 7) and a Firebase App Check token, based on Apple's App Attest or DeviceCheck, that proves the request comes from the real app. Google Cloud processes your IP address as part of handling the request. The function checks with RevenueCat that this ID has an active Tally Pro subscription, counts the request against daily limits, and forwards only the conversation — not the ID — to DeepSeek.</p>
+  <p><strong>What Tally's server keeps:</strong> it does not store your questions or answers. It keeps technical logs (time, duration, amount of text processed, and a shortened one-way hash of the app user ID) and daily usage counters stored under a one-way hash of the ID, which are deleted automatically after 7 days.</p>
+  <p><strong>Who receives the conversation:</strong> Hangzhou DeepSeek Artificial Intelligence Co., Ltd., which provides the AI model and processes and stores data in the People's Republic of China. This is a transfer of data outside your country. How long DeepSeek keeps the data and how it uses it are governed by its <a href="https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html">Open Platform Terms</a> and <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html">Privacy Policy</a>; we cannot guarantee that DeepSeek does not retain it.</p>
+  <p><strong>Legal basis:</strong> your explicit consent, given in the app before your first question (in Türkiye, Law No. 6698 on the Protection of Personal Data; in the EU/EEA and the UK, GDPR Articles 6(1)(a) and 49(1)(a)). Consent is optional: if you don't give it, nothing but Tally AI is affected.</p>
+  <p><strong>Your choices:</strong> withdraw consent in Tally AI › How does it work? › Withdraw permission. Delete the chat with "New chat" on the Tally AI screen. To prevent abuse, up to 30 questions a day can be asked per device.</p>
+  <p>Tally calculates every figure itself; the AI only phrases the sentence, and Tally checks the figures in each answer against your records. Answers can still be wrong and are not financial advice.</p>
 
-  <h2>9. Analytics and crash reporting</h2>
-  <p>Tally does not use third-party analytics or advertising SDKs. We use Firebase Crashlytics (Google) only to receive technical crash diagnostics if the app fails. Crashlytics does not receive transaction amounts, notes, category names, or any other content you enter into the app.</p>
+  <h2>9. Voluntary feedback</h2>
+  <p>If you choose to use the in-app <strong>Send Feedback</strong> form, we send the note you write, its type (suggestion, problem, or thanks), the app version/build, and the language setting to a private Firebase Cloud Firestore database operated by Google. Unless you turn it off in the form, it also adds your device model, iOS version, and Tally version. Only if you choose, it adds an email address for a reply and one image you pick from Photos. The image is resized on your device, its location and other metadata are removed, and it is stored privately in Firebase Cloud Storage.</p>
+  <p>We use feedback only to understand and address product issues, and we keep it until we have handled it. We do not attach your transactions, budgets, purchase status, or a device identifier. Images can show what was on your screen: blur amounts in Photos before sending if you prefer. Feedback is write-only in the app, so no user can read another person's feedback.</p>
 
-  <h2>10. Notifications</h2>
+  <h2>10. Analytics and crash reporting</h2>
+  <p>Tally does not use third-party analytics or advertising SDKs. We use Firebase Crashlytics (Google) only to receive technical crash diagnostics if the app fails: the stack trace, app state, device model, OS version, and a random installation identifier created by Crashlytics. Crashlytics does not receive transaction amounts, notes, category names, or any other content you enter into the app.</p>
+  <p>Firebase App Check (Google) uses Apple's App Attest or DeviceCheck to confirm that requests to Tally AI and feedback come from the genuine app.</p>
+
+  <h2>11. Notifications</h2>
   <p>Daily summary, weekly report, and reminder notifications are scheduled and generated entirely on your device using data already stored locally. No notification content is sent through Tally's or any third party's servers.</p>
 
-  <h2>11. What we don't do</h2>
+  <h2>12. Service providers</h2>
+  <ul>
+    <li>Apple — iCloud/CloudKit, In-App Purchase, Speech, App Attest/DeviceCheck</li>
+    <li>RevenueCat, Inc. — subscription status (section 7)</li>
+    <li>Google (Firebase) — Cloud Functions for Tally AI, Cloud Firestore and Cloud Storage for feedback, Crashlytics, App Check</li>
+    <li>Hangzhou DeepSeek Artificial Intelligence Co., Ltd. — the AI model behind Tally AI, only after your consent (section 8)</li>
+    <li>open.er-api.com and api.frankfurter.dev — exchange rates, a currency code only (section 6)</li>
+  </ul>
+
+  <h2>13. What we don't do</h2>
   <ul>
     <li>We don't run ads or use ad-tracking SDKs</li>
     <li>We don't sell or rent your data to anyone, ever</li>
     <li>We don't link bank accounts or access your financial institutions</li>
-    <li>We don't read your transaction data on any server — it's designed to stay on your device or in your own iCloud account</li>
+    <li>We don't store your transaction data on any server. The one exception to it leaving your device is a Tally AI question you choose to ask: the parts needed to answer it pass through our server function to DeepSeek and are not stored by us (section 8)</li>
   </ul>
 
-  <h2>12. Your choices</h2>
+  <h2>14. Your choices</h2>
   <ul>
     <li>You can disable iCloud Sync, notifications, App Lock, and voice entry at any time in Settings</li>
+    <li>Tally AI is optional; you can withdraw your consent at any time (section 8)</li>
     <li>Sending feedback is optional. Do not include personal or financial details in feedback; you can request deletion of a feedback submission by contacting us and providing its text and approximate submission time</li>
     <li>You can delete all app data from Settings → Clear All Data</li>
     <li>Deleting the app removes all locally stored data from your device</li>
   </ul>
 
-  <h2>13. Children's privacy</h2>
+  <h2>15. Children's privacy</h2>
   <p>Tally is not directed at children under 13, and we do not knowingly collect data from children under 13.</p>
 
-  <h2>14. Changes to this policy</h2>
+  <h2>16. Changes to this policy</h2>
   <p>If this policy changes materially, we'll update the effective date above and, where required, notify you in the app.</p>
 
-  <h2>15. Contact</h2>
+  <h2>17. Contact</h2>
   <p>Questions about this policy: <a href="mailto:yusufbalc88@gmail.com">yusufbalc88@gmail.com</a></p>
 </div>
 </body>
